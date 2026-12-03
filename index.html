@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -20,9 +21,11 @@
   .row-2 > div { flex: 1; }
   .btn { width: 100%; padding: 14px; background: #f59e0b; color: #111827; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 16px; }
   .btn:hover { background: #d97706; }
+  .btn:disabled { background: #6b7280; cursor: not-allowed; }
   .breakdown { background: #111827; padding: 12px; border-radius: 8px; border: 1px solid #374151; margin-top: 14px; font-size: 14px; line-height: 1.7; }
   .total { font-size: 22px; font-weight: bold; color: #34d399; margin-top: 10px; text-align: right; }
   .log { background: #111827; padding: 12px; border-radius: 6px; border: 1px solid #374151; margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
+  .status-msg { margin-top: 10px; font-size: 14px; font-weight: bold; color: #34d399; }
 </style>
 </head>
 <body>
@@ -33,6 +36,9 @@
 </div>
 
 <div class="card">
+  <label>レスキュー担当</label>
+  <input type="text" id="staff" placeholder="担当者名を入力">
+
   <label>お客様名</label>
   <input type="text" id="customer" placeholder="例：山田 太郎">
 
@@ -137,15 +143,17 @@
 
   <div class="breakdown" id="breakdownDisplay"></div>
   <div class="total" id="totalDisplay">合計（税込）：55,000 円</div>
-  <button class="btn" onclick="saveReport()">作業完了レポートを作成する</button>
+  <button class="btn" id="submitBtn" onclick="saveReport()">作業完了レポートを作成・自動保存する</button>
 </div>
 
 <div class="card" id="resultCard" style="display:none;">
-  <strong>作成された作業報告（コピーしてLINEやメールで送信できます）</strong>
+  <strong>作成された作業報告</strong>
+  <div class="status-msg" id="saveStatus"></div>
   <div class="log" id="reportText"></div>
 </div>
 
 <script>
+  const GAS_URL = 'ここにGASのURLを貼り付け';
   const BASE_FEE = 30000;
   const ROUNDTRIP_RATE = 400;
   const TRANSPORT_RATE = 800;
@@ -223,8 +231,11 @@
     return d;
   }
 
-  function saveReport() {
+  async function saveReport() {
+    const btn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('saveStatus');
     const now = new Date().toLocaleString('ja-JP');
+    const staff = document.getElementById('staff').value || '未入力';
     const customer = document.getElementById('customer').value || '未入力';
     const insurance = document.getElementById('insurance').value || '未選択';
     const car = document.getElementById('car').value || '未入力';
@@ -233,6 +244,7 @@
 
     const report = `【Global Service 作業完了報告】
 日時：${now}
+レスキュー担当：${staff}
 お客様名：${customer}
 依頼元（保険会社）：${insurance}
 車両：${car}
@@ -250,6 +262,50 @@
 
     document.getElementById('reportText').innerText = report;
     document.getElementById('resultCard').style.display = 'block';
+
+    if (!GAS_URL || GAS_URL === 'ここにGASのURLを貼り付け') {
+      statusEl.style.color = '#fbbf24';
+      statusEl.innerText = '※GASのURLが未設定のため、画面表示のみ行いました。';
+      return;
+    }
+
+    btn.disabled = true;
+    statusEl.style.color = '#93c5fd';
+    statusEl.innerText = 'スプレッドシートへ送信中...';
+
+    const payload = {
+      now,
+      staff,
+      customer,
+      insurance,
+      car,
+      workName: d.workName,
+      timeName: d.timeName,
+      deadheadKm: d.deadheadKm,
+      roundtripKm: d.roundtripKm,
+      transportKm: d.transportKm,
+      winchText: d.winchText,
+      unicText: d.unicText,
+      subtotal: d.subtotal,
+      total: d.total,
+      memo
+    };
+
+    try {
+      await fetch(GAS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload)
+      });
+      statusEl.style.color = '#34d399';
+      statusEl.innerText = '✓ スプレッドシートに記録を送信しました！';
+    } catch (err) {
+      statusEl.style.color = '#f87171';
+      statusEl.innerText = '送信に失敗しました。電波状況を確認してください。';
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   calc();
