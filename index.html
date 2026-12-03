@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Service - ロードサービス作業管理</title>
+<style>
+  body { font-family: sans-serif; background: #111827; color: #f3f4f6; margin: 0; padding: 16px; }
+  .header { background: #1f2937; padding: 16px; border-radius: 10px; border-left: 5px solid #f59e0b; margin-bottom: 16px; }
+  .header h1 { margin: 0; font-size: 20px; color: #f59e0b; }
+  .header p { margin: 4px 0 0; font-size: 13px; color: #9ca3af; }
+  .card { background: #1f2937; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: #d1d5db; margin: 12px 0 4px; }
+  input, select, textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #fff; box-sizing: border-box; font-size: 15px; }
+  .fixed-box { padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #0f172a; color: #f59e0b; font-weight: bold; font-size: 15px; }
+  .fixed-rate { padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #0f172a; color: #93c5fd; font-weight: bold; font-size: 14px; }
+  .section-box { background: #111827; padding: 12px; border-radius: 8px; border: 1px solid #374151; margin-top: 12px; }
+  .section-title { font-size: 14px; font-weight: bold; color: #f59e0b; margin-bottom: 6px; }
+  .row-2 { display: flex; gap: 10px; }
+  .row-2 > div { flex: 1; }
+  .btn { width: 100%; padding: 14px; background: #f59e0b; color: #111827; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 16px; }
+  .btn:hover { background: #d97706; }
+  .breakdown { background: #111827; padding: 12px; border-radius: 8px; border: 1px solid #374151; margin-top: 14px; font-size: 14px; line-height: 1.7; }
+  .total { font-size: 22px; font-weight: bold; color: #34d399; margin-top: 10px; text-align: right; }
+  .log { background: #111827; padding: 12px; border-radius: 6px; border: 1px solid #374151; margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Global Service</h1>
+  <p>ロードサービス 現場作業・料金計算アプリ</p>
+</div>
+
+<div class="card">
+  <label>お客様名</label>
+  <input type="text" id="customer" placeholder="例：山田 太郎">
+
+  <label>依頼元（保険会社）</label>
+  <select id="insurance" onchange="calc()">
+    <option value="">選択してください</option>
+    <option value="あいおいニッセイ">あいおいニッセイ</option>
+    <option value="アクサダイレクト">アクサダイレクト</option>
+    <option value="イーデザイン損保（東京海上ダイレクト）">イーデザイン損保（東京海上ダイレクト）</option>
+    <option value="セコム損保">セコム損保</option>
+    <option value="ソニー損保">ソニー損保</option>
+    <option value="損保ジャパン">損保ジャパン</option>
+    <option value="SOMPOダイレクト大人の保険">SOMPOダイレクト大人の保険</option>
+    <option value="大同火災">大同火災</option>
+    <option value="チューリッヒ">チューリッヒ</option>
+    <option value="東京海上">東京海上</option>
+    <option value="日新火災">日新火災</option>
+    <option value="PAYPAY">PAYPAY</option>
+    <option value="三井住友海上">三井住友海上</option>
+    <option value="三井ダイレクト">三井ダイレクト</option>
+    <option value="AIG">AIG</option>
+    <option value="JA共済">JA共済</option>
+    <option value="SBI損保">SBI損保</option>
+    <option value="教職員共済">教職員共済</option>
+    <option value="チャブ保険">チャブ保険</option>
+    <option value="共栄火災">共栄火災</option>
+    <option value="マイカー共済">マイカー共済</option>
+    <option value="その他・直接依頼">その他・直接依頼</option>
+  </select>
+
+  <label>車種・ナンバー</label>
+  <input type="text" id="car" placeholder="例：プリウス / 浜松 300 あ 12-34">
+
+  <label>基本料金（固定）</label>
+  <div class="fixed-box">30,000 円（固定）</div>
+
+  <label>作業内容（各 20,000 円）</label>
+  <select id="workType" onchange="calc()">
+    <option value="20000">バッテリー上がり（20,000円）</option>
+    <option value="20000">故障レッカー（20,000円）</option>
+    <option value="20000">パンクレッカー（20,000円）</option>
+    <option value="20000">脱輪（20,000円）</option>
+    <option value="20000">インロック（20,000円）</option>
+    <option value="20000">鍵紛失（20,000円）</option>
+    <option value="20000">スタック（20,000円）</option>
+  </select>
+
+  <label>時間帯</label>
+  <select id="timeZone" onchange="calc()">
+    <option value="0">通常時間（0円）</option>
+    <option value="12000">深夜・土日祝日料金（12,000円）</option>
+  </select>
+
+  <div class="section-box">
+    <div class="section-title">距離料金（回送・回送往復・運搬）</div>
+    <div class="row-2">
+      <div>
+        <label>回送距離（km）</label>
+        <input type="number" id="deadheadKm" value="0" min="0" oninput="calc()">
+      </div>
+      <div>
+        <label>回送単価（固定）</label>
+        <div class="fixed-rate" id="deadheadRateDisplay">400 円/km</div>
+      </div>
+    </div>
+    <div class="row-2">
+      <div>
+        <label>回送往復距離（km）</label>
+        <input type="number" id="roundtripKm" value="0" min="0" oninput="calc()">
+      </div>
+      <div>
+        <label>回送往復単価（固定）</label>
+        <div class="fixed-rate">400 円/km</div>
+      </div>
+    </div>
+    <div class="row-2">
+      <div>
+        <label>運搬距離（km）</label>
+        <input type="number" id="transportKm" value="0" min="0" oninput="calc()">
+      </div>
+      <div>
+        <label>運搬単価（固定）</label>
+        <div class="fixed-rate">800 円/km</div>
+      </div>
+    </div>
+  </div>
+
+  <label>ウィンチ使用料（8,000円）</label>
+  <select id="winch" onchange="calc()">
+    <option value="0">無（0円）</option>
+    <option value="8000">有（+8,000円）</option>
+  </select>
+
+  <label>ユニック吊り上げ料（35,000円）</label>
+  <select id="unic" onchange="calc()">
+    <option value="0">無（0円）</option>
+    <option value="35000">有（+35,000円）</option>
+  </select>
+
+  <label>作業メモ</label>
+  <textarea id="memo" rows="2" placeholder="現場の状況や特記事項を入力"></textarea>
+
+  <div class="breakdown" id="breakdownDisplay"></div>
+  <div class="total" id="totalDisplay">合計（税込）：55,000 円</div>
+  <button class="btn" onclick="saveReport()">作業完了レポートを作成する</button>
+</div>
+
+<div class="card" id="resultCard" style="display:none;">
+  <strong>作成された作業報告（コピーしてLINEやメールで送信できます）</strong>
+  <div class="log" id="reportText"></div>
+</div>
+
+<script>
+  const BASE_FEE = 30000;
+  const ROUNDTRIP_RATE = 400;
+  const TRANSPORT_RATE = 800;
+
+  function getDeadheadRate(insurance) {
+    return insurance === '東京海上' ? 500 : 400;
+  }
+
+  function getCalcData() {
+    const insurance = document.getElementById('insurance').value;
+    const deadheadRate = getDeadheadRate(insurance);
+
+    const workSelect = document.getElementById('workType');
+    const workFee = Number(workSelect.value);
+    const workName = workSelect.options[workSelect.selectedIndex].text;
+
+    const timeSelect = document.getElementById('timeZone');
+    const timeFee = Number(timeSelect.value);
+    const timeName = timeSelect.options[timeSelect.selectedIndex].text;
+
+    const deadheadKm = Number(document.getElementById('deadheadKm').value) || 0;
+    const deadheadFee = deadheadKm * deadheadRate;
+
+    const roundtripKm = Number(document.getElementById('roundtripKm').value) || 0;
+    const roundtripFee = roundtripKm * ROUNDTRIP_RATE;
+
+    const transportKm = Number(document.getElementById('transportKm').value) || 0;
+    const transportFee = transportKm * TRANSPORT_RATE;
+
+    const distanceTotalFee = deadheadFee + roundtripFee + transportFee;
+
+    const winchSelect = document.getElementById('winch');
+    const winchFee = Number(winchSelect.value);
+    const winchText = winchFee > 0 ? '有（8,000円）' : '無（0円）';
+
+    const unicSelect = document.getElementById('unic');
+    const unicFee = Number(unicSelect.value);
+    const unicText = unicFee > 0 ? '有（35,000円）' : '無（0円）';
+
+    const subtotal = BASE_FEE + workFee + timeFee + distanceTotalFee + winchFee + unicFee;
+    const total = Math.round(subtotal * 1.1);
+
+    return {
+      insurance,
+      workName, workFee,
+      timeName, timeFee,
+      deadheadKm, deadheadRate, deadheadFee,
+      roundtripKm, roundtripFee,
+      transportKm, transportFee,
+      distanceTotalFee,
+      winchText, winchFee,
+      unicText, unicFee,
+      subtotal, total
+    };
+  }
+
+  function calc() {
+    const d = getCalcData();
+    document.getElementById('deadheadRateDisplay').innerText = `${d.deadheadRate} 円/km`;
+
+    document.getElementById('breakdownDisplay').innerHTML =
+      `基本料金（固定）：${BASE_FEE.toLocaleString()} 円<br>` +
+      `作業内容：${d.workFee.toLocaleString()} 円<br>` +
+      `時間帯：${d.timeFee.toLocaleString()} 円<br>` +
+      `距離料金（回送 ${d.deadheadKm}km×${d.deadheadRate}円）：${d.deadheadFee.toLocaleString()} 円<br>` +
+      `距離料金（回送往復 ${d.roundtripKm}km×${ROUNDTRIP_RATE}円）：${d.roundtripFee.toLocaleString()} 円<br>` +
+      `距離料金（運搬 ${d.transportKm}km×${TRANSPORT_RATE}円）：${d.transportFee.toLocaleString()} 円<br>` +
+      `ウィンチ使用料：${d.winchFee.toLocaleString()} 円<br>` +
+      `ユニック吊り上げ料：${d.unicFee.toLocaleString()} 円<br>` +
+      `小計（税抜）：${d.subtotal.toLocaleString()} 円`;
+
+    document.getElementById('totalDisplay').innerText =
+      `合計（税込）：${d.total.toLocaleString()} 円`;
+
+    return d;
+  }
+
+  function saveReport() {
+    const now = new Date().toLocaleString('ja-JP');
+    const customer = document.getElementById('customer').value || '未入力';
+    const insurance = document.getElementById('insurance').value || '未選択';
+    const car = document.getElementById('car').value || '未入力';
+    const memo = document.getElementById('memo').value || 'なし';
+    const d = calc();
+
+    const report = `【Global Service 作業完了報告】
+日時：${now}
+お客様名：${customer}
+依頼元（保険会社）：${insurance}
+車両：${car}
+基本料金（固定）：${BASE_FEE.toLocaleString()} 円
+作業内容：${d.workName}
+時間帯：${d.timeName}
+距離料金（回送）：${d.deadheadKm}km × ${d.deadheadRate.toLocaleString()}円 = ${d.deadheadFee.toLocaleString()} 円
+距離料金（回送往復）：${d.roundtripKm}km × ${ROUNDTRIP_RATE.toLocaleString()}円 = ${d.roundtripFee.toLocaleString()} 円
+距離料金（運搬）：${d.transportKm}km × ${TRANSPORT_RATE.toLocaleString()}円 = ${d.transportFee.toLocaleString()} 円
+ウィンチ使用料：${d.winchText}
+ユニック吊り上げ料：${d.unicText}
+作業メモ：${memo}
+小計（税抜）：${d.subtotal.toLocaleString()} 円
+ご請求額（税込）：${d.total.toLocaleString()} 円`;
+
+    document.getElementById('reportText').innerText = report;
+    document.getElementById('resultCard').style.display = 'block';
+  }
+
+  calc();
+</script>
+
+</body>
+</html>
