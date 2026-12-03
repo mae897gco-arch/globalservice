@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -11,6 +10,8 @@ HTML
   .header h1 { margin: 0; font-size: 20px; color: #f59e0b; }
   .header p { margin: 4px 0 0; font-size: 13px; color: #9ca3af; }
   .card { background: #1f2937; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+  .group-title { font-size: 15px; font-weight: bold; color: #fbbf24; border-bottom: 1px solid #374151; padding-bottom: 6px; margin-top: 18px; margin-bottom: 6px; }
+  .group-title:first-child { margin-top: 0; }
   label { display: block; font-size: 13px; color: #d1d5db; margin: 12px 0 4px; }
   input, select, textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #fff; box-sizing: border-box; font-size: 15px; }
   .fixed-box { padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #0f172a; color: #f59e0b; font-weight: bold; font-size: 15px; }
@@ -36,6 +37,8 @@ HTML
 </div>
 
 <div class="card">
+  <div class="group-title">1. 案件・現場情報</div>
+
   <label>レスキュー担当</label>
   <input type="text" id="staff" placeholder="担当者名を入力">
 
@@ -71,6 +74,14 @@ HTML
 
   <label>車種・ナンバー</label>
   <input type="text" id="car" placeholder="例：プリウス / 浜松 300 あ 12-34">
+
+  <label>レスキュー先住所</label>
+  <input type="text" id="rescueAddress" placeholder="例：静岡県浜松市中央区〇〇町1-2-3">
+
+  <label>搬送先</label>
+  <input type="text" id="destination" placeholder="例：〇〇モータース / 自宅駐車場">
+
+  <div class="group-title">2. 作業・料金計算</div>
 
   <label>基本料金（固定）</label>
   <div class="fixed-box">30,000 円（固定）</div>
@@ -137,6 +148,8 @@ HTML
     <option value="0">無（0円）</option>
     <option value="35000">有（+35,000円）</option>
   </select>
+
+  <div class="group-title">3. メモ・報告作成</div>
 
   <label>作業メモ</label>
   <textarea id="memo" rows="2" placeholder="現場の状況や特記事項を入力"></textarea>
@@ -239,26 +252,52 @@ HTML
     const customer = document.getElementById('customer').value || '未入力';
     const insurance = document.getElementById('insurance').value || '未選択';
     const car = document.getElementById('car').value || '未入力';
+    const rescueAddress = document.getElementById('rescueAddress').value || '未入力';
+    const destination = document.getElementById('destination').value || 'なし';
     const memo = document.getElementById('memo').value || 'なし';
     const d = calc();
 
-    const report = `【Global Service 作業完了報告】
-日時：${now}
-レスキュー担当：${staff}
-お客様名：${customer}
-依頼元（保険会社）：${insurance}
-車両：${car}
-基本料金（固定）：${BASE_FEE.toLocaleString()} 円
-作業内容：${d.workName}
-時間帯：${d.timeName}
-距離料金（回送）：${d.deadheadKm}km × ${d.deadheadRate.toLocaleString()}円 = ${d.deadheadFee.toLocaleString()} 円
-距離料金（回送往復）：${d.roundtripKm}km × ${ROUNDTRIP_RATE.toLocaleString()}円 = ${d.roundtripFee.toLocaleString()} 円
-距離料金（運搬）：${d.transportKm}km × ${TRANSPORT_RATE.toLocaleString()}円 = ${d.transportFee.toLocaleString()} 円
-ウィンチ使用料：${d.winchText}
-ユニック吊り上げ料：${d.unicText}
-作業メモ：${memo}
-小計（税抜）：${d.subtotal.toLocaleString()} 円
-ご請求額（税込）：${d.total.toLocaleString()} 円`;
+    const lines = [
+      '【Global Service 作業完了報告】',
+      `日時：${now}`,
+      `レスキュー担当：${staff}`,
+      `お客様名：${customer}`,
+      `依頼元（保険会社）：${insurance}`,
+      `車両：${car}`,
+      `レスキュー先住所：${rescueAddress}`
+    ];
+
+    if (document.getElementById('destination').value.trim() !== '') {
+      lines.push(`搬送先：${destination}`);
+    }
+
+    lines.push(`基本料金（固定）：${BASE_FEE.toLocaleString()} 円`);
+    lines.push(`作業内容：${d.workName}`);
+
+    if (d.timeFee > 0) {
+      lines.push(`時間帯：${d.timeName}`);
+    }
+    if (d.deadheadFee > 0) {
+      lines.push(`回送：${d.deadheadKm}km × ${d.deadheadRate.toLocaleString()}円 = ${d.deadheadFee.toLocaleString()} 円`);
+    }
+    if (d.roundtripFee > 0) {
+      lines.push(`回送往復：${d.roundtripKm}km × ${ROUNDTRIP_RATE.toLocaleString()}円 = ${d.roundtripFee.toLocaleString()} 円`);
+    }
+    if (d.transportFee > 0) {
+      lines.push(`運搬：${d.transportKm}km × ${TRANSPORT_RATE.toLocaleString()}円 = ${d.transportFee.toLocaleString()} 円`);
+    }
+    if (d.winchFee > 0) {
+      lines.push(`ウィンチ使用料：${d.winchText}`);
+    }
+    if (d.unicFee > 0) {
+      lines.push(`ユニック吊り上げ料：${d.unicText}`);
+    }
+
+    lines.push(`作業メモ：${memo}`);
+    lines.push(`小計（税抜）：${d.subtotal.toLocaleString()} 円`);
+    lines.push(`ご請求額（税込）：${d.total.toLocaleString()} 円`);
+
+    const report = lines.join('\n');
 
     document.getElementById('reportText').innerText = report;
     document.getElementById('resultCard').style.display = 'block';
@@ -279,6 +318,8 @@ HTML
       customer,
       insurance,
       car,
+      rescueAddress,
+      destination,
       workName: d.workName,
       timeName: d.timeName,
       deadheadKm: d.deadheadKm,
