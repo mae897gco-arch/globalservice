@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -46,7 +47,7 @@
   <input type="text" id="customer" placeholder="例：山田 太郎">
 
   <label>依頼元（保険会社）</label>
-  <select id="insurance" onchange="calc()">
+  <select id="insurance" onchange="onInsuranceChange()">
     <option value="">選択してください</option>
     <option value="あいおいニッセイ">あいおいニッセイ</option>
     <option value="アクサダイレクト">アクサダイレクト</option>
@@ -71,6 +72,18 @@
     <option value="マイカー共済">マイカー共済</option>
     <option value="その他・直接依頼">その他・直接依頼</option>
   </select>
+
+  <div class="section-box" id="tokioTimeBox" style="display:none;">
+    <div class="section-title">東京海上 専用 時間記録</div>
+    <label>出動時間</label>
+    <input type="time" id="dispatchTime">
+
+    <label>到着時間</label>
+    <input type="time" id="arrivalTime">
+
+    <label>搬送終了時間</label>
+    <input type="time" id="endTime">
+  </div>
 
   <label>車種・ナンバー</label>
   <input type="text" id="car" placeholder="例：プリウス / 浜松 300 あ 12-34">
@@ -171,6 +184,23 @@
   const ROUNDTRIP_RATE = 400;
   const TRANSPORT_RATE = 800;
 
+  function isTokioMarine() {
+    return document.getElementById('insurance').value === '東京海上';
+  }
+
+  function onInsuranceChange() {
+    const tokioBox = document.getElementById('tokioTimeBox');
+    if (isTokioMarine()) {
+      tokioBox.style.display = 'block';
+    } else {
+      tokioBox.style.display = 'none';
+      document.getElementById('dispatchTime').value = '';
+      document.getElementById('arrivalTime').value = '';
+      document.getElementById('endTime').value = '';
+    }
+    calc();
+  }
+
   function getDeadheadRate(insurance) {
     return insurance === '東京海上' ? 500 : 400;
   }
@@ -251,6 +281,10 @@
     const staff = document.getElementById('staff').value || '未入力';
     const customer = document.getElementById('customer').value || '未入力';
     const insurance = document.getElementById('insurance').value || '未選択';
+    const tokioSelected = insurance === '東京海上';
+    const dispatchTime = tokioSelected ? (document.getElementById('dispatchTime').value || '未入力') : '';
+    const arrivalTime = tokioSelected ? (document.getElementById('arrivalTime').value || '未入力') : '';
+    const endTime = tokioSelected ? (document.getElementById('endTime').value || '未入力') : '';
     const car = document.getElementById('car').value || '未入力';
     const rescueAddress = document.getElementById('rescueAddress').value || '未入力';
     const destination = document.getElementById('destination').value || 'なし';
@@ -262,10 +296,17 @@
       `日時：${now}`,
       `レスキュー担当：${staff}`,
       `お客様名：${customer}`,
-      `依頼元（保険会社）：${insurance}`,
-      `車両：${car}`,
-      `レスキュー先住所：${rescueAddress}`
+      `依頼元（保険会社）：${insurance}`
     ];
+
+    if (tokioSelected) {
+      lines.push(`出動時間：${dispatchTime}`);
+      lines.push(`到着時間：${arrivalTime}`);
+      lines.push(`搬送終了時間：${endTime}`);
+    }
+
+    lines.push(`車両：${car}`);
+    lines.push(`レスキュー先住所：${rescueAddress}`);
 
     if (document.getElementById('destination').value.trim() !== '') {
       lines.push(`搬送先：${destination}`);
@@ -317,6 +358,9 @@
       staff,
       customer,
       insurance,
+      dispatchTime,
+      arrivalTime,
+      endTime,
       car,
       rescueAddress,
       destination,
