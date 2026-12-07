@@ -37,6 +37,107 @@ HTML
   .total { font-size: 22px; font-weight: bold; color: #34d399; margin-top: 10px; text-align: right; }
   .log { background: #111827; padding: 12px; border-radius: 6px; border: 1px solid #374151; margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
   .status-msg { margin-top: 10px; font-size: 14px; font-weight: bold; color: #34d399; }
+  .option-group-box {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 9px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #e2e8f0;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.option-card input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.option-card:has(input:checked) {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.option-card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-card-price {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.option-card:has(input:checked) .option-card-price {
+  color: #7dd3fc;
+}
+
+.extra-worker-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #334155;
+  flex-wrap: wrap;
+}
+
+.extra-worker-label {
+  font-size: 13px;
+  color: #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.extra-worker-inputs {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mini-field span {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.mini-field input {
+  padding: 7px 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  text-align: right;
+}
 </style>
 </head>
 <body>
@@ -151,7 +252,64 @@ HTML
     <option value="0">通常時間（0円）</option>
     <option value="12000">深夜・土日祝日料金（12,000円）</option>
   </select>
+<label>追加作業・機材使用料（複数選択可）</label>
+          <div class="option-group-box">
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="checkbox" class="extra-option" value="4000" data-name="ジャンピング使用料" onchange="calc()">
+                <div class="option-card-text">
+                  <span>ジャンピング使用料</span>
+                  <span class="option-card-price">4,000円</span>
+                </div>
+              </label>
 
+              <label class="option-card">
+                <input type="checkbox" class="extra-option" value="8000" data-name="ワイヤー使用料" onchange="calc()">
+                <div class="option-card-text">
+                  <span>ワイヤー使用料</span>
+                  <span class="option-card-price">8,000円</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="extra-option" value="8000" data-name="ジャッキー使用料" onchange="calc()">
+                <div class="option-card-text">
+                  <span>ジャッキー使用料</span>
+                  <span class="option-card-price">8,000円</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="extra-option" value="8000" data-name="ウィンチ使用料" onchange="calc()">
+                <div class="option-card-text">
+                  <span>ウィンチ使用料</span>
+                  <span class="option-card-price">8,000円</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="extra-option" value="35000" data-name="ユニック吊り上げ料" onchange="calc()">
+                <div class="option-card-text">
+                  <span>ユニック吊り上げ料</span>
+                  <span class="option-card-price">35,000円</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="extra-worker-row">
+              <div class="extra-worker-label">追加作業者（1名 / 12,000円）</div>
+              <div class="extra-worker-inputs">
+                <div class="mini-field">
+                  <span>人数</span>
+                  <input type="number" id="extraWorkerCount" value="0" min="0" style="width: 64px;" oninput="onExtraWorkerChange()">
+                </div>
+                <div class="mini-field">
+                  <span>金額（円）</span>
+                  <input type="number" id="extraWorkerAmount" value="0" min="0" step="1000" style="width: 105px;" oninput="calc()">
+                </div>
+              </div>
+            </div>
+          </div>
   <div class="section-box">
     <div class="section-title">距離料金（回送・回送往復・運搬）</div>
     <div class="row-2">
