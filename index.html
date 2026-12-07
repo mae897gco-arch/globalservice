@@ -242,36 +242,43 @@ function fillCurrentLocation(targetInputId) {
 
       if (window.google && google.maps && google.maps.Geocoder) {
         const geocoder = new google.maps.Geocoder();
-        geocoder.geocode({ location: { lat, lng } }, (results, status) => {
-          inputEl.placeholder = originalPlaceholder;
-          if (status === 'OK' && results && results.length > 0) {
-            const bestResult =
-              results.find((r) => r.types && r.types.includes('street_address')) ||
-              results.find((r) => r.types && r.types.includes('premise')) ||
-              results.find((r) => r.types && r.types.includes('sublocality_level_4')) ||
-              results.find((r) => r.types && r.types.includes('sublocality_level_3')) ||
-              results.find((r) => r.types && r.types.includes('sublocality_level_2')) ||
-              results[0];
+        geocoder.geocode(
+          {
+            location: { lat, lng },
+            language: 'ja',
+            region: 'JP'
+          },
+          (results, status) => {
+            inputEl.placeholder = originalPlaceholder;
+            if (status === 'OK' && results && results.length > 0) {
+              const bestResult =
+                results.find((r) => r.types && r.types.includes('street_address')) ||
+                results.find((r) => r.types && r.types.includes('premise')) ||
+                results.find((r) => r.types && r.types.includes('sublocality_level_4')) ||
+                results.find((r) => r.types && r.types.includes('sublocality_level_3')) ||
+                results.find((r) => r.types && r.types.includes('sublocality_level_2')) ||
+                results[0];
 
-            let addr = bestResult.formatted_address
-              .replace(/^日本、\s*/, '')
-              .replace(/^〒\d{3}-\d{4}\s*/, '')
-              .trim();
+              let addr = bestResult.formatted_address
+                .replace(/^日本、?\s*/, '')
+                .replace(/^〒\d{3}-\d{4}\s*/, '')
+                .trim();
 
-            const isExactAddress =
-              bestResult.types &&
-              (bestResult.types.includes('street_address') || bestResult.types.includes('premise'));
+              const isExactAddress =
+                bestResult.types &&
+                (bestResult.types.includes('street_address') || bestResult.types.includes('premise'));
 
-            if (!isExactAddress && addr && !addr.endsWith('付近')) {
-              addr = `${addr}付近`;
+              if (!isExactAddress && addr && !addr.endsWith('付近')) {
+                addr = `${addr}付近`;
+              }
+
+              inputEl.value = addr || coordText;
+            } else {
+              inputEl.value = coordText;
             }
-
-            inputEl.value = addr || coordText;
-          } else {
-            inputEl.value = coordText;
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
           }
-          inputEl.dispatchEvent(new Event('change', { bubbles: true }));
-        });
+        );
       } else {
         inputEl.placeholder = originalPlaceholder;
         inputEl.value = coordText;
