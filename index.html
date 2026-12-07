@@ -103,17 +103,20 @@ HTML
   <button type="button" class="btn-sub" onclick="fillCurrentLocation('rescueAddress')">現在地取得</button>
 </div>
 
-  <label>搬送先</label>
-  <input type="text" id="destination" placeholder="例：〇〇モータース / 自宅駐車場">
+ <label>搬送先</label>
+          <div class="input-with-btn">
+            <input type="text" id="destination" placeholder="例：〇〇モータース / 自宅駐車場">
+            <button type="button" class="btn-sub" onclick="fillCurrentLocation('destination')">現在地取得</button>
+          </div>
 
-  <div class="section-box">
-    <div class="section-title">地図プレビュー・距離自動計算（出動 → レスキュー先 → 搬送先）</div>
+          <div class="section-box">
+            <div class="section-title">地図プレビュー・距離自動計算（出動 → レスキュー先 → 搬送先）</div>
 
-    <label>出動場所（出発地住所 または 現在地）</label>
-    <div class="input-with-btn">
-      <input type="text" id="departurePlace" placeholder="例：営業所住所 または 現在地取得">
-      <button type="button" class="btn-sub" onclick="getCurrentLocation()">現在地取得</button>
-    </div>
+            <label>出動場所（出発地住所 または 現在地）</label>
+            <div class="input-with-btn">
+              <input type="text" id="departurePlace" placeholder="例：営業所住所 または 現在地取得">
+              <button type="button" class="btn-sub" onclick="fillCurrentLocation('departurePlace')">現在地取得</button>
+            </div>
 
     <button type="button" class="btn-calc-route" id="routeCalcBtn" onclick="calculateRouteDistances()">距離を自動計算して反映</button>
 
