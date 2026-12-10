@@ -155,7 +155,10 @@ HTML
 
   <label>お客様名</label>
   <input type="text" id="customer" placeholder="例：山田 太郎">
-
+  
+　<label>電話番号</label>
+　<input type="tel" id="phone" placeholder="例：090-1234-5678">
+  
   <label>依頼元（保険会社）</label>
   <select id="insurance" onchange="onInsuranceChange()">
     <option value="">選択してください</option>
@@ -343,18 +346,6 @@ HTML
       </div>
     </div>
   </div>
-
-  <label>ウィンチ使用料（8,000円）</label>
-  <select id="winch" onchange="calc()">
-    <option value="0">無（0円）</option>
-    <option value="8000">有（+8,000円）</option>
-  </select>
-
-  <label>ユニック吊り上げ料（35,000円）</label>
-  <select id="unic" onchange="calc()">
-    <option value="0">無（0円）</option>
-    <option value="35000">有（+35,000円）</option>
-  </select>
 
   <div class="group-title">3. メモ・報告作成</div>
 
