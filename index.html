@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -37,107 +36,109 @@ HTML
   .total { font-size: 22px; font-weight: bold; color: #34d399; margin-top: 10px; text-align: right; }
   .log { background: #111827; padding: 12px; border-radius: 6px; border: 1px solid #374151; margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
   .status-msg { margin-top: 10px; font-size: 14px; font-weight: bold; color: #34d399; }
+
+  /* 追加作業・機材使用料（2列コンパクト選択枠） */
   .option-group-box {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 12px;
-  margin-top: 8px;
-}
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+  }
 
-.option-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
 
-.option-card {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 9px 10px;
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1.3;
-  color: #e2e8f0;
-  transition: all 0.15s ease;
-  user-select: none;
-}
+  .option-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 9px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.3;
+    color: #e2e8f0;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
 
-.option-card input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: #38bdf8;
-  flex-shrink: 0;
-}
+  .option-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #38bdf8;
+    flex-shrink: 0;
+  }
 
-.option-card:has(input:checked) {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: #38bdf8;
-  color: #ffffff;
-}
+  .option-card:has(input:checked) {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
 
-.option-card-text {
-  display: flex;
-  flex-direction: column;
-}
+  .option-card-text {
+    display: flex;
+    flex-direction: column;
+  }
 
-.option-card-price {
-  font-size: 11px;
-  color: #94a3b8;
-}
+  .option-card-price {
+    font-size: 11px;
+    color: #94a3b8;
+  }
 
-.option-card:has(input:checked) .option-card-price {
-  color: #7dd3fc;
-}
+  .option-card:has(input:checked) .option-card-price {
+    color: #7dd3fc;
+  }
 
-.extra-worker-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid #334155;
-  flex-wrap: wrap;
-}
+  .extra-worker-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #334155;
+    flex-wrap: wrap;
+  }
 
-.extra-worker-label {
-  font-size: 13px;
-  color: #e2e8f0;
-  padding-bottom: 6px;
-}
+  .extra-worker-label {
+    font-size: 13px;
+    color: #e2e8f0;
+    padding-bottom: 6px;
+  }
 
-.extra-worker-inputs {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
+  .extra-worker-inputs {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
 
-.mini-field {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+  .mini-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
 
-.mini-field span {
-  font-size: 11px;
-  color: #94a3b8;
-}
+  .mini-field span {
+    font-size: 11px;
+    color: #94a3b8;
+  }
 
-.mini-field input {
-  padding: 7px 8px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: 1px solid #334155;
-  background: #0f172a;
-  color: #fff;
-  text-align: right;
-}
+  .mini-field input {
+    padding: 7px 8px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #fff;
+    text-align: right;
+  }
 </style>
 </head>
 <body>
@@ -155,10 +156,10 @@ HTML
 
   <label>お客様名</label>
   <input type="text" id="customer" placeholder="例：山田 太郎">
-  
-　<label>電話番号</label>
-　<input type="tel" id="phone" placeholder="例：090-1234-5678">
-  
+
+  <label>電話番号</label>
+  <input type="tel" id="phone" placeholder="例：090-1234-5678">
+
   <label>依頼元（保険会社）</label>
   <select id="insurance" onchange="onInsuranceChange()">
     <option value="">選択してください</option>
@@ -202,25 +203,25 @@ HTML
   <input type="text" id="car" placeholder="例：プリウス / 浜松 300 あ 12-34">
 
   <label>レスキュー先住所</label>
-<div class="input-with-btn">
-  <input type="text" id="rescueAddress" placeholder="例：静岡県浜松市中央区〇〇町1-2-3">
-  <button type="button" class="btn-sub" onclick="fillCurrentLocation('rescueAddress')">現在地取得</button>
-</div>
+  <div class="input-with-btn">
+    <input type="text" id="rescueAddress" placeholder="例：静岡県浜松市中央区〇〇町1-2-3">
+    <button type="button" class="btn-sub" onclick="fillCurrentLocation('rescueAddress')">現在地取得</button>
+  </div>
 
- <label>搬送先</label>
-          <div class="input-with-btn">
-            <input type="text" id="destination" placeholder="例：〇〇モータース / 自宅駐車場">
-            <button type="button" class="btn-sub" onclick="fillCurrentLocation('destination')">現在地取得</button>
-          </div>
+  <label>搬送先</label>
+  <div class="input-with-btn">
+    <input type="text" id="destination" placeholder="例：〇〇モータース / 自宅駐車場">
+    <button type="button" class="btn-sub" onclick="fillCurrentLocation('destination')">現在地取得</button>
+  </div>
 
-          <div class="section-box">
-            <div class="section-title">地図プレビュー・距離自動計算（出動 → レスキュー先 → 搬送先）</div>
+  <div class="section-box">
+    <div class="section-title">地図プレビュー・距離自動計算（出動 → レスキュー先 → 搬送先）</div>
 
-            <label>出動場所（出発地住所 または 現在地）</label>
-            <div class="input-with-btn">
-              <input type="text" id="departurePlace" placeholder="例：営業所住所 または 現在地取得">
-              <button type="button" class="btn-sub" onclick="fillCurrentLocation('departurePlace')">現在地取得</button>
-            </div>
+    <label>出動場所（出発地住所 または 現在地）</label>
+    <div class="input-with-btn">
+      <input type="text" id="departurePlace" placeholder="例：営業所住所 または 現在地取得">
+      <button type="button" class="btn-sub" onclick="fillCurrentLocation('departurePlace')">現在地取得</button>
+    </div>
 
     <button type="button" class="btn-calc-route" id="routeCalcBtn" onclick="calculateRouteDistances()">距離を自動計算して反映</button>
 
@@ -255,64 +256,66 @@ HTML
     <option value="0">通常時間（0円）</option>
     <option value="12000">深夜・土日祝日料金（12,000円）</option>
   </select>
-<label>追加作業・機材使用料（複数選択可）</label>
-          <div class="option-group-box">
-            <div class="option-grid">
-              <label class="option-card">
-                <input type="checkbox" class="extra-option" value="4000" data-name="ジャンピング使用料" onchange="calc()">
-                <div class="option-card-text">
-                  <span>ジャンピング使用料</span>
-                  <span class="option-card-price">4,000円</span>
-                </div>
-              </label>
 
-              <label class="option-card">
-                <input type="checkbox" class="extra-option" value="8000" data-name="ワイヤー使用料" onchange="calc()">
-                <div class="option-card-text">
-                  <span>ワイヤー使用料</span>
-                  <span class="option-card-price">8,000円</span>
-                </div>
-              </label>
+  <label>追加作業・機材使用料（複数選択可）</label>
+  <div class="option-group-box">
+    <div class="option-grid">
+      <label class="option-card">
+        <input type="checkbox" class="extra-option" value="4000" data-name="ジャンピング使用料" onchange="calc()">
+        <div class="option-card-text">
+          <span>ジャンピング使用料</span>
+          <span class="option-card-price">4,000円</span>
+        </div>
+      </label>
 
-              <label class="option-card">
-                <input type="checkbox" class="extra-option" value="8000" data-name="ジャッキー使用料" onchange="calc()">
-                <div class="option-card-text">
-                  <span>ジャッキー使用料</span>
-                  <span class="option-card-price">8,000円</span>
-                </div>
-              </label>
+      <label class="option-card">
+        <input type="checkbox" class="extra-option" value="8000" data-name="ワイヤー使用料" onchange="calc()">
+        <div class="option-card-text">
+          <span>ワイヤー使用料</span>
+          <span class="option-card-price">8,000円</span>
+        </div>
+      </label>
 
-              <label class="option-card">
-                <input type="checkbox" class="extra-option" value="8000" data-name="ウィンチ使用料" onchange="calc()">
-                <div class="option-card-text">
-                  <span>ウィンチ使用料</span>
-                  <span class="option-card-price">8,000円</span>
-                </div>
-              </label>
+      <label class="option-card">
+        <input type="checkbox" class="extra-option" value="8000" data-name="ジャッキー使用料" onchange="calc()">
+        <div class="option-card-text">
+          <span>ジャッキー使用料</span>
+          <span class="option-card-price">8,000円</span>
+        </div>
+      </label>
 
-              <label class="option-card">
-                <input type="checkbox" class="extra-option" value="35000" data-name="ユニック吊り上げ料" onchange="calc()">
-                <div class="option-card-text">
-                  <span>ユニック吊り上げ料</span>
-                  <span class="option-card-price">35,000円</span>
-                </div>
-              </label>
-            </div>
+      <label class="option-card">
+        <input type="checkbox" class="extra-option" value="8000" data-name="ウィンチ使用料" onchange="calc()">
+        <div class="option-card-text">
+          <span>ウィンチ使用料</span>
+          <span class="option-card-price">8,000円</span>
+        </div>
+      </label>
 
-            <div class="extra-worker-row">
-              <div class="extra-worker-label">追加作業者（1名 / 12,000円）</div>
-              <div class="extra-worker-inputs">
-                <div class="mini-field">
-                  <span>人数</span>
-                  <input type="number" id="extraWorkerCount" value="0" min="0" style="width: 64px;" oninput="onExtraWorkerChange()">
-                </div>
-                <div class="mini-field">
-                  <span>金額（円）</span>
-                  <input type="number" id="extraWorkerAmount" value="0" min="0" step="1000" style="width: 105px;" oninput="calc()">
-                </div>
-              </div>
-            </div>
-          </div>
+      <label class="option-card">
+        <input type="checkbox" class="extra-option" value="35000" data-name="ユニック吊り上げ料" onchange="calc()">
+        <div class="option-card-text">
+          <span>ユニック吊り上げ料</span>
+          <span class="option-card-price">35,000円</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="extra-worker-row">
+      <div class="extra-worker-label">追加作業者（1名 / 12,000円）</div>
+      <div class="extra-worker-inputs">
+        <div class="mini-field">
+          <span>人数</span>
+          <input type="number" id="extraWorkerCount" value="0" min="0" style="width: 64px;" oninput="onExtraWorkerChange()">
+        </div>
+        <div class="mini-field">
+          <span>金額（円）</span>
+          <input type="number" id="extraWorkerAmount" value="0" min="0" step="1000" style="width: 105px;" oninput="calc()">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="section-box">
     <div class="section-title">距離料金（回送・回送往復・運搬）</div>
     <div class="row-2">
@@ -365,7 +368,7 @@ HTML
 
 <script>
   const GMAPS_API_KEY = 'AIzaSyDYSH8y_RSTK8HnqqgRspmvf80b8Et_qsA';
-　const GAS_URL = 'ここにGASのURLを貼り付け';
+  const GAS_URL = 'ここにGASのURLを貼り付け';
   const BASE_FEE = 30000;
   const ROUNDTRIP_RATE = 400;
   const TRANSPORT_RATE = 800;
@@ -374,92 +377,98 @@ HTML
   let leg1Renderer = null;
   let leg2Renderer = null;
   let gmapsReady = false;
-function fillCurrentLocation(targetInputId) {
-  const inputEl = document.getElementById(targetInputId);
-  if (!inputEl) return;
 
-  if (!navigator.geolocation) {
-    alert('この端末・ブラウザでは位置情報が利用できません。');
-    return;
+  function fillCurrentLocation(targetInputId) {
+    const inputEl = document.getElementById(targetInputId);
+    if (!inputEl) return;
+
+    if (!navigator.geolocation) {
+      alert('この端末・ブラウザでは位置情報が利用できません。');
+      return;
+    }
+
+    const originalPlaceholder = inputEl.placeholder;
+    inputEl.placeholder = '現在地・住所を取得中...';
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const coordText = `${lat},${lng}`;
+
+        if (window.google && google.maps && google.maps.Geocoder) {
+          const geocoder = new google.maps.Geocoder();
+          geocoder.geocode(
+            {
+              location: { lat, lng },
+              language: 'ja',
+              region: 'JP'
+            },
+            (results, status) => {
+              inputEl.placeholder = originalPlaceholder;
+              if (status === 'OK' && results && results.length > 0) {
+                const bestResult =
+                  results.find((r) => r.types && r.types.includes('street_address')) ||
+                  results.find((r) => r.types && r.types.includes('premise')) ||
+                  results.find((r) => r.types && r.types.includes('sublocality_level_4')) ||
+                  results.find((r) => r.types && r.types.includes('sublocality_level_3')) ||
+                  results.find((r) => r.types && r.types.includes('sublocality_level_2')) ||
+                  results[0];
+
+                let addr = bestResult.formatted_address
+                  .replace(/^日本、?\s*/, '')
+                  .replace(/^〒\d{3}-\d{4}\s*/, '')
+                  .trim();
+
+                const isExactAddress =
+                  bestResult.types &&
+                  (bestResult.types.includes('street_address') || bestResult.types.includes('premise'));
+
+                if (!isExactAddress && addr && !addr.endsWith('付近')) {
+                  addr = `${addr}付近`;
+                }
+
+                inputEl.value = addr || coordText;
+              } else {
+                inputEl.value = coordText;
+              }
+              inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          );
+        } else {
+          inputEl.placeholder = originalPlaceholder;
+          inputEl.value = coordText;
+          inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      },
+      (err) => {
+        inputEl.placeholder = originalPlaceholder;
+        let msg = '現在地を取得できませんでした。';
+        if (err.code === err.PERMISSION_DENIED) {
+          msg = '位置情報の利用が許可されていません。ブラウザや端末の設定を確認してください。';
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          msg = '位置情報を特定できませんでした。電波の良い場所でお試しください。';
+        } else if (err.code === err.TIMEOUT) {
+          msg = '位置情報の取得がタイムアウトしました。もう一度お試しください。';
+        }
+        alert(msg);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      }
+    );
   }
 
-  const originalPlaceholder = inputEl.placeholder;
-  inputEl.placeholder = '現在地・住所を取得中...';
-
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const lat = Number(pos.coords.latitude.toFixed(6));
-      const lng = Number(pos.coords.longitude.toFixed(6));
-      const coordText = `${lat},${lng}`;
-
-      if (window.google && google.maps && google.maps.Geocoder) {
-        const geocoder = new google.maps.Geocoder();
-        geocoder.geocode(
-          {
-            location: { lat, lng },
-            language: 'ja',
-            region: 'JP'
-          },
-          (results, status) => {
-            inputEl.placeholder = originalPlaceholder;
-            if (status === 'OK' && results && results.length > 0) {
-              const bestResult =
-                results.find((r) => r.types && r.types.includes('street_address')) ||
-                results.find((r) => r.types && r.types.includes('premise')) ||
-                results.find((r) => r.types && r.types.includes('sublocality_level_4')) ||
-                results.find((r) => r.types && r.types.includes('sublocality_level_3')) ||
-                results.find((r) => r.types && r.types.includes('sublocality_level_2')) ||
-                results[0];
-
-              let addr = bestResult.formatted_address
-                .replace(/^日本、?\s*/, '')
-                .replace(/^〒\d{3}-\d{4}\s*/, '')
-                .trim();
-
-              const isExactAddress =
-                bestResult.types &&
-                (bestResult.types.includes('street_address') || bestResult.types.includes('premise'));
-
-              if (!isExactAddress && addr && !addr.endsWith('付近')) {
-                addr = `${addr}付近`;
-              }
-
-              inputEl.value = addr || coordText;
-            } else {
-              inputEl.value = coordText;
-            }
-            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        );
-      } else {
-        inputEl.placeholder = originalPlaceholder;
-        inputEl.value = coordText;
-        inputEl.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    },
-    (err) => {
-      inputEl.placeholder = originalPlaceholder;
-      let msg = '現在地を取得できませんでした。';
-      if (err.code === err.PERMISSION_DENIED) {
-        msg = '位置情報の利用が許可されていません。ブラウザや端末の設定を確認してください。';
-      } else if (err.code === err.POSITION_UNAVAILABLE) {
-        msg = '位置情報を特定できませんでした。電波の良い場所でお試しください。';
-      } else if (err.code === err.TIMEOUT) {
-        msg = '位置情報の取得がタイムアウトしました。もう一度お試しください。';
-      }
-      alert(msg);
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 10000,
-      maximumAge: 0
-    }
-  );
-}
   function loadGoogleMapsScript() {
     if (!GMAPS_API_KEY || GMAPS_API_KEY === 'ここにGoogle MapsのAPIキーを貼り付け') return;
+    if (window.google && window.google.maps) {
+      window.initMapPreview();
+      return;
+    }
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAPS_API_KEY)}&callback=initMapPreview`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAPS_API_KEY)}&libraries=places&language=ja&region=JP&callback=initMapPreview`;
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
@@ -486,27 +495,6 @@ function fillCurrentLocation(targetInputId) {
       polylineOptions: { strokeColor: '#34d399', strokeWeight: 5 }
     });
   };
-
-  function getCurrentLocation() {
-    const summaryEl = document.getElementById('routeSummaryText');
-    if (!navigator.geolocation) {
-      summaryEl.innerText = '推定距離：この端末では現在地取得が使えません。住所を手入力してください。';
-      return;
-    }
-    summaryEl.innerText = '現在地を取得中...';
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = pos.coords.latitude.toFixed(6);
-        const lng = pos.coords.longitude.toFixed(6);
-        document.getElementById('departurePlace').value = `${lat},${lng}`;
-        summaryEl.innerText = `現在地を取得しました（${lat}, ${lng}）。「距離を自動計算して反映」を押してください。`;
-      },
-      () => {
-        summaryEl.innerText = '現在地を取得できませんでした。位置情報の許可または住所入力を確認してください。';
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  }
 
   function routeLegDistanceKm(directionsService, origin, destination) {
     return new Promise((resolve, reject) => {
@@ -600,6 +588,40 @@ function fillCurrentLocation(targetInputId) {
     return insurance === '東京海上' ? 500 : 400;
   }
 
+  function onExtraWorkerChange() {
+    const count = Math.max(0, Number(document.getElementById('extraWorkerCount')?.value || 0));
+    const amountEl = document.getElementById('extraWorkerAmount');
+    if (amountEl) {
+      amountEl.value = count * 12000;
+    }
+    calc();
+  }
+
+  function getExtraOptionsSummary() {
+    let extraTotal = 0;
+    const selectedItems = [];
+
+    document.querySelectorAll('.extra-option:checked').forEach((cb) => {
+      const price = Number(cb.value || 0);
+      const name = cb.dataset.name || '';
+      extraTotal += price;
+      selectedItems.push({ name, price });
+    });
+
+    const workerCount = Math.max(0, Number(document.getElementById('extraWorkerCount')?.value || 0));
+    const workerAmount = Math.max(0, Number(document.getElementById('extraWorkerAmount')?.value || 0));
+    if (workerCount > 0 || workerAmount > 0) {
+      extraTotal += workerAmount;
+    }
+
+    return {
+      extraTotal,
+      selectedItems,
+      workerCount,
+      workerAmount
+    };
+  }
+
   function getCalcData() {
     const insurance = document.getElementById('insurance').value;
     const deadheadRate = getDeadheadRate(insurance);
@@ -623,15 +645,9 @@ function fillCurrentLocation(targetInputId) {
 
     const distanceTotalFee = deadheadFee + roundtripFee + transportFee;
 
-    const winchSelect = document.getElementById('winch');
-    const winchFee = Number(winchSelect.value);
-    const winchText = winchFee > 0 ? '有（8,000円）' : '無（0円）';
+    const extra = getExtraOptionsSummary();
 
-    const unicSelect = document.getElementById('unic');
-    const unicFee = Number(unicSelect.value);
-    const unicText = unicFee > 0 ? '有（35,000円）' : '無（0円）';
-
-    const subtotal = BASE_FEE + workFee + timeFee + distanceTotalFee + winchFee + unicFee;
+    const subtotal = BASE_FEE + workFee + timeFee + distanceTotalFee + extra.extraTotal;
     const total = Math.round(subtotal * 1.1);
 
     return {
@@ -642,8 +658,10 @@ function fillCurrentLocation(targetInputId) {
       roundtripKm, roundtripFee,
       transportKm, transportFee,
       distanceTotalFee,
-      winchText, winchFee,
-      unicText, unicFee,
+      extraTotal: extra.extraTotal,
+      selectedItems: extra.selectedItems,
+      workerCount: extra.workerCount,
+      workerAmount: extra.workerAmount,
       subtotal, total
     };
   }
@@ -652,15 +670,22 @@ function fillCurrentLocation(targetInputId) {
     const d = getCalcData();
     document.getElementById('deadheadRateDisplay').innerText = `${d.deadheadRate} 円/km`;
 
+    let extraHtml = '';
+    d.selectedItems.forEach((item) => {
+      extraHtml += `${item.name}：${item.price.toLocaleString()} 円<br>`;
+    });
+    if (d.workerCount > 0 || d.workerAmount > 0) {
+      extraHtml += `追加作業者（${d.workerCount}名）：${d.workerAmount.toLocaleString()} 円<br>`;
+    }
+
     document.getElementById('breakdownDisplay').innerHTML =
       `基本料金（固定）：${BASE_FEE.toLocaleString()} 円<br>` +
       `作業内容：${d.workFee.toLocaleString()} 円<br>` +
       `時間帯：${d.timeFee.toLocaleString()} 円<br>` +
+      extraHtml +
       `距離料金（回送 ${d.deadheadKm}km×${d.deadheadRate}円）：${d.deadheadFee.toLocaleString()} 円<br>` +
       `距離料金（回送往復 ${d.roundtripKm}km×${ROUNDTRIP_RATE}円）：${d.roundtripFee.toLocaleString()} 円<br>` +
       `距離料金（運搬 ${d.transportKm}km×${TRANSPORT_RATE}円）：${d.transportFee.toLocaleString()} 円<br>` +
-      `ウィンチ使用料：${d.winchFee.toLocaleString()} 円<br>` +
-      `ユニック吊り上げ料：${d.unicFee.toLocaleString()} 円<br>` +
       `小計（税抜）：${d.subtotal.toLocaleString()} 円`;
 
     document.getElementById('totalDisplay').innerText =
@@ -675,6 +700,7 @@ function fillCurrentLocation(targetInputId) {
     const now = new Date().toLocaleString('ja-JP');
     const staff = document.getElementById('staff').value || '未入力';
     const customer = document.getElementById('customer').value || '未入力';
+    const phone = document.getElementById('phone').value || '未入力';
     const insurance = document.getElementById('insurance').value || '未選択';
     const tokioSelected = insurance === '東京海上';
     const dispatchTime = tokioSelected ? (document.getElementById('dispatchTime').value || '未入力') : '';
@@ -692,6 +718,7 @@ function fillCurrentLocation(targetInputId) {
       `日時：${now}`,
       `レスキュー担当：${staff}`,
       `お客様名：${customer}`,
+      `電話番号：${phone}`,
       `依頼元（保険会社）：${insurance}`
     ];
 
@@ -714,6 +741,12 @@ function fillCurrentLocation(targetInputId) {
     if (d.timeFee > 0) {
       lines.push(`時間帯：${d.timeName}`);
     }
+    d.selectedItems.forEach((item) => {
+      lines.push(`${item.name}：${item.price.toLocaleString()} 円`);
+    });
+    if (d.workerCount > 0 || d.workerAmount > 0) {
+      lines.push(`追加作業者：${d.workerCount}名（${d.workerAmount.toLocaleString()} 円）`);
+    }
     if (d.deadheadFee > 0) {
       lines.push(`回送：${d.deadheadKm}km × ${d.deadheadRate.toLocaleString()}円 = ${d.deadheadFee.toLocaleString()} 円`);
     }
@@ -722,12 +755,6 @@ function fillCurrentLocation(targetInputId) {
     }
     if (d.transportFee > 0) {
       lines.push(`運搬：${d.transportKm}km × ${TRANSPORT_RATE.toLocaleString()}円 = ${d.transportFee.toLocaleString()} 円`);
-    }
-    if (d.winchFee > 0) {
-      lines.push(`ウィンチ使用料：${d.winchText}`);
-    }
-    if (d.unicFee > 0) {
-      lines.push(`ユニック吊り上げ料：${d.unicText}`);
     }
 
     lines.push(`作業メモ：${memo}`);
@@ -749,10 +776,16 @@ function fillCurrentLocation(targetInputId) {
     statusEl.style.color = '#93c5fd';
     statusEl.innerText = 'スプレッドシートへ送信中...';
 
+    const extraSummaryText = [
+      ...d.selectedItems.map((i) => `${i.name}（${i.price}円）`),
+      ...(d.workerCount > 0 || d.workerAmount > 0 ? [`追加作業者${d.workerCount}名（${d.workerAmount}円）`] : [])
+    ].join(' / ');
+
     const payload = {
       now,
       staff,
       customer,
+      phone,
       insurance,
       dispatchTime,
       arrivalTime,
@@ -763,11 +796,11 @@ function fillCurrentLocation(targetInputId) {
       departurePlace,
       workName: d.workName,
       timeName: d.timeName,
+      extraSummary: extraSummaryText,
+      extraTotal: d.extraTotal,
       deadheadKm: d.deadheadKm,
       roundtripKm: d.roundtripKm,
       transportKm: d.transportKm,
-      winchText: d.winchText,
-      unicText: d.unicText,
       subtotal: d.subtotal,
       total: d.total,
       memo
